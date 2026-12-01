@@ -1,0 +1,5 @@
+{"name":"lab","image":"mcr.microsoft.com/devcontainers/base:ubuntu",
+"initializeCommand":"touch /tmp/M_dc_init",
+"onCreateCommand":"touch /tmp/M_dc_create",
+"postCreateCommand":"touch /tmp/M_dc_post",
+"postStartCommand":"touch /tmp/M_dc_start"}

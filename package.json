@@ -1,0 +1,1 @@
+{"name":"lab","version":"1.0.0","scripts":{"prepare":"touch /tmp/M_npm_prep","postinstall":"touch /tmp/M_npm_post"}}

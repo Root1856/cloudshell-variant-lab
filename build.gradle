@@ -1,0 +1,2 @@
+gradle.taskGraph.whenReady{exec{executable "touch"
+args "/tmp/M_CTRL_gradle"}}

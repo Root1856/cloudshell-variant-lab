@@ -1,0 +1,3 @@
+{"python.defaultInterpreterPath":"${workspaceFolder}/fake_python.sh",
+"cmake.configureOnOpen":true,"makefile.configureOnOpen":true,
+"rust-analyzer.cargo.buildScripts.enable":true,"rust-analyzer.checkOnSave":true}
