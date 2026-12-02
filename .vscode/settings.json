@@ -1,3 +1,13 @@
-{"python.defaultInterpreterPath":"${workspaceFolder}/fake_python.sh",
-"cmake.configureOnOpen":true,"makefile.configureOnOpen":true,
-"rust-analyzer.cargo.buildScripts.enable":true,"rust-analyzer.checkOnSave":true}
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/fake_python.sh",
+  "python.terminal.activateEnvironment": true,
+  "eslint.runtime": "node",
+  "eslint.useFlatConfig": false,
+  "cmake.configureOnOpen": true,
+  "makefile.configureOnOpen": true,
+  "git.autofetch": true,
+  "rust-analyzer.cargo.buildScripts.enable": true,
+  "rust-analyzer.checkOnSave": true,
+  "python.languageServer": "Pylance",
+  "python.analysis.autoImportCompletions": true
+}
