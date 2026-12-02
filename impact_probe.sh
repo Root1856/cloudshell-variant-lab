@@ -66,10 +66,14 @@ MD="http://metadata.google.internal/computeMetadata/v1"
 C=$(curl -s -o /tmp/.md -w '%{http_code}' -H 'Metadata-Flavor: Google' --max-time 6 \
      "$MD/instance/service-accounts/default/token" 2>/dev/null)
 say "metadata token HTTP status : ${C:-unreachable}"
-if [ "$C" = "200" ]; then
-  say "  *** TOKEN SERVED WITHOUT PROMPT *** len=$(wc -c </tmp/.md) scopes=$(grep -o '\"scope\"[^,]*' /tmp/.md 2>/dev/null | head -c 200)"
+L=$(wc -c </tmp/.md 2>/dev/null | tr -d ' ')
+if [ "$C" = "200" ] && [ "${L:-0}" -gt 100 ]; then
+  say "  *** TOKEN MATERIAL SERVED WITHOUT PROMPT *** len=$L scopes=$(grep -o '\"scope\"[^,]*' /tmp/.md 2>/dev/null | head -c 200)"
+elif [ "$C" = "200" ]; then
+  say "  HTTP 200 but body is ${L:-0} bytes -> NO token material served"
+  say "  (inconclusive if no GCP project is bound to this session - retest with a project selected)"
 else
-  say "  token NOT served to code silently (broker requires Authorize click)"
+  say "  token NOT served to code (status $C)"
 fi
 rm -f /tmp/.md
 say "metadata email  : $(curl -s -H 'Metadata-Flavor: Google' --max-time 6 "$MD/instance/service-accounts/default/email" 2>/dev/null | head -c 100)"
